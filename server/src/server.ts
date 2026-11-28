@@ -1,15 +1,16 @@
+import 'dotenv/config';
 import express from 'express';
-import routes from './routes';
 import cors from 'cors';
+import routes from './routes';
 
-//Express create an API
+// Express cria a API
 const app = express();
 app.use(cors());
-
 app.use(express.json());
 
-//Accept the routes at 'routes.ts'
+// Usa as rotas de 'routes.ts'
 app.use(routes);
 
-//Port used
-app.listen(3333);
+// Porta
+const PORT = Number(process.env.PORT) || 3333;
+app.listen(PORT, () => console.log(`Servidor rodando na porta ${PORT}`));

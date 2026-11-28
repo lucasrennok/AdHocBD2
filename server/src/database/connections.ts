@@ -1,21 +1,15 @@
-import dotenv from 'dotenv'
-import path from 'path';
+import 'dotenv/config';
+import knex from 'knex';
 
-dotenv.config()
-//@ts-ignore
-dotenv.config({path: path.resolve})
-
-//Config to connect to the database
-let db = require('knex')({
+// Configuração de conexão com o banco PostgreSQL
+const db = knex({
   client: 'pg',
-  version: '7.2',
   connection: {
-    host : process.env.DB_HOST,
-    //@ts-ignore
-    port : Number.parseInt(process.env.DB_PORT),
-    user : process.env.DB_USER,
-    password : process.env.DB_PASSWORD,
-    database : process.env.DB_NAME
+    host: process.env.DB_HOST,
+    port: Number(process.env.DB_PORT) || 5432,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
   },
 });
 
